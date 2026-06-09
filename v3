@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Place — Donor Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM v3 — Linear + Vercel + Stripe synthesis
+   Canvas:    Vercel white (#ffffff) + soft (#fafafa)
+   Ink:       Stripe deep navy (#0d253d) — not pure black
+   Hairlines: Vercel shadow-as-border rgba(0,0,0,0.08)
+   Type:      Inter — Geist-proxy, aggressive negative tracking
+   Accent:    First Place teal #0D9488 — single, scarce
+   Depth:     Vercel multi-layer shadow stacks, no dark surfaces
+═══════════════════════════════════════════════════════════════ */
+:root {
+  /* Canvas — Vercel white system */
+  --canvas:   #ffffff;
+  --canvas-2: #fafafa;
+  --canvas-3: #f5f5f5;
+  --canvas-4: #f0f0f0;
+
+  /* Ink — Stripe deep navy ladder */
+  --ink:      #0d253d;
+  --ink-2:    #4a5568;
+  --ink-3:    #718096;
+  --ink-4:    #a0aec0;
+  --ink-5:    #e2e8f0;
+
+  /* Hairlines — Vercel shadow-as-border */
+  --border:   rgba(0,0,0,0.08);
+  --border-md:rgba(0,0,0,0.12);
+  --border-str:rgba(0,0,0,0.18);
+
+  /* Shadows — Vercel multi-layer stacks */
+  --shadow-xs: 0 0 0 1px rgba(0,0,0,0.08);
+  --shadow-sm: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-md: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04), 0 8px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 0 0 1px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04), 0 16px 32px rgba(0,0,0,0.08);
+  --shadow-focus: 0 0 0 3px rgba(13,148,136,0.15);
+
+  /* Single accent — First Place teal */
+  --teal:     #0D9488;
+  --teal-lt:  #F0FDFA;
+  --teal-dim: rgba(13,148,136,0.08);
+  --teal-md:  rgba(13,148,136,0.15);
+
+  /* Semantic */
+  --green:    #059669;
+  --green-lt: #ECFDF5;
+  --amber:    #D97706;
+  --amber-lt: #FFFBEB;
+  --red:      #DC2626;
+  --red-lt:   #FEF2F2;
+  --blue:     #2563EB;
+  --blue-lt:  #EFF6FF;
+
+  /* Inter — Geist proxy */
+  --font: 'Inter', -apple-system, system-ui, sans-serif;
+
+  /* 4pt base spacing (Vercel uses 4pt base) */
+  --sp1:  4px;  --sp2:  8px;  --sp3:  12px; --sp4:  16px;
+  --sp5:  24px; --sp6:  32px; --sp7:  48px; --sp8:  64px;
+
+  /* Radius — Vercel conservative */
+  --r1: 4px; --r2: 6px; --r3: 8px; --r4: 12px; --r5: 16px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-font-smoothing:antialiased; font-feature-settings:"calt","kern","liga","tnum"; }
+body {
+  background: var(--canvas-2);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ─── APP SHELL ─────────────────────────────────────────── */
+.app { display:flex; min-height:100vh; }
+
+/* ─── SIDEBAR ────────────────────────────────────────────── */
+.sidebar {
+  width: 232px;
+  background: var(--canvas);
+  border-right: 1px solid var(--ink-5);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+}
+
+.sidebar-top {
+  padding: var(--sp4) var(--sp3);
+  border-bottom: 1px solid var(--ink-5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp3);
+  padding: var(--sp2) var(--sp2);
+  border-radius: var(--r2);
+  margin-bottom: var(--sp2);
+}
+
+.brand-mark {
+  width: 30px; height: 30px;
+  background: var(--teal);
+  border-radius: var(--r2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(13,148,136,0.3);
+}
+.brand-mark svg { width:15px; height:15px; stroke:#fff; stroke-width:2; fill:none; }
+
+.brand-name { font-size:14px; font-weight:600; color:var(--ink); letter-spacing:-0.3px; }
+.brand-tagline { font-size:11px; color:var(--ink-3); letter-spacing:0; font-weight:400; }
+
+/* Search */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp2);
+  background: var(--canvas-2);
+  box-shadow: var(--shadow-xs);
+  border-radius: var(--r2);
+  padding: var(--sp2) var(--sp3);
+  font-size: 13px;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+  margin-top: var(--sp2);
+}
+.search-bar:hover { box-shadow: var(--shadow-sm); }
+.search-bar svg { width:13px; height:13px; stroke:currentColor; stroke-width:1.8; fill:none; flex-shrink:0; }
+.search-bar-label { flex:1; }
+.search-kbd {
+  display:flex; gap:2px;
+}
+.kbd {
+  background: var(--canvas);
+  box-shadow: var(--shadow-xs);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size:10px; color:var(--ink-3);
+}
+
+/* Nav */
+.nav-section { padding: var(--sp3) var(--sp3) 0; }
+.nav-label {
+  font-size:10px; font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--ink-4);
+  padding: var(--sp2) var(--sp2) var(--sp1);
+}
+
+.nav-item {
+  display:flex; align-items:center; gap:var(--sp3);
+  padding: 7px var(--sp2);
+  border-radius: var(--r2);
+  font-size:13px; font-weight:400;
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:background 0.1s, color 0.1s;
+  margin-bottom:1px;
+  border:none; background:none;
+  width:100%; text-align:left;
+  letter-spacing:-0.1px;
+}
+.nav-item svg { width:15px; height:15px; stroke:currentColor; stroke-width:1.6; fill:none; flex-shrink:0; }
+.nav-item:hover { background:var(--canvas-2); color:var(--ink); }
+.nav-item.active {
+  background:var(--teal-lt);
+  color:var(--teal);
+  font-weight:500;
+}
+.nav-item.active svg { stroke:var(--teal); }
+.nav-item.dim { opacity:0.4; cursor:default; }
+
+.nav-count {
+  margin-left:auto;
+  font-size:11px; font-weight:600;
+  padding:1px 7px; border-radius:20px;
+  background:var(--teal-dim); color:var(--teal);
+}
+.nav-count-gray {
+  margin-left:auto;
+  font-size:11px; font-weight:500;
+  padding:1px 7px; border-radius:20px;
+  background:var(--canvas-3); color:var(--ink-3);
+}
+
+.sidebar-footer {
+  margin-top:auto;
+  padding:var(--sp3);
+  border-top:1px solid var(--ink-5);
+}
+
+.user-row {
+  display:flex; align-items:center; gap:var(--sp3);
+  padding:var(--sp2) var(--sp2);
+  border-radius:var(--r2);
+  cursor:default;
+  transition:background 0.1s;
+}
+.user-row:hover { background:var(--canvas-2); }
+
+.avatar {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--teal-lt);
+  box-shadow: 0 0 0 1px var(--teal-md);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; color:var(--teal);
+  flex-shrink:0;
+}
+.user-name { font-size:13px; font-weight:500; color:var(--ink); letter-spacing:-0.1px; }
+.user-role { font-size:11px; color:var(--ink-3); }
+
+/* ─── MAIN ───────────────────────────────────────────────── */
+.main { margin-left:232px; flex:1; display:flex; flex-direction:column; }
+
+/* Topbar */
+.topbar {
+  height:48px;
+  background:var(--canvas);
+  border-bottom:1px solid var(--ink-5);
+  display:flex; align-items:center;
+  padding:0 var(--sp7);
+  gap:var(--sp3);
+  position:sticky; top:0; z-index:50;
+}
+
+.topbar-crumb {
+  display:flex; align-items:center; gap:var(--sp2);
+  font-size:13px; color:var(--ink-3);
+}
+.topbar-crumb-active { color:var(--ink); font-weight:500; }
+.topbar-slash { color:var(--ink-5); }
+
+.topbar-right { margin-left:auto; display:flex; align-items:center; gap:var(--sp2); }
+
+/* Buttons — Vercel-style */
+.btn {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:6px var(--sp3);
+  font-family:var(--font); font-size:13px; font-weight:500;
+  border-radius:var(--r2); border:none; cursor:pointer;
+  transition:all 0.12s; letter-spacing:-0.1px;
+  white-space:nowrap;
+}
+.btn svg { width:13px; height:13px; stroke:currentColor; stroke-width:2; fill:none; }
+.btn-primary {
+  background:var(--ink); color:#fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+.btn-primary:hover { background:#1a3550; }
+.btn-teal {
+  background:var(--teal); color:#fff;
+  box-shadow: 0 1px 3px rgba(13,148,136,0.25);
+}
+.btn-teal:hover { opacity:0.9; }
+.btn-ghost {
+  background:var(--canvas);
+  color:var(--ink-2);
+  box-shadow:var(--shadow-xs);
+}
+.btn-ghost:hover { box-shadow:var(--shadow-sm); color:var(--ink); }
+
+/* Status pills */
+.pill {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 9px; border-radius:20px;
+  font-size:11px; font-weight:600;
+  letter-spacing:0;
+}
+.pill::before { content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+.pill-green { background:var(--green-lt); color:var(--green); }
+.pill-green::before { background:var(--green); }
+.pill-amber { background:var(--amber-lt); color:var(--amber); }
+.pill-amber::before { background:var(--amber); }
+.pill-red { background:var(--red-lt); color:var(--red); }
+.pill-red::before { background:var(--red); }
+.pill-gray { background:var(--canvas-3); color:var(--ink-3); }
+.pill-gray::before { background:var(--ink-4); }
+.pill-teal { background:var(--teal-lt); color:var(--teal); }
+.pill-teal::before { background:var(--teal); }
+.pill-live { background:var(--green-lt); color:var(--green); font-size:10px; font-weight:700; letter-spacing:0.05em; }
+.pill-live::before { background:var(--green); animation:pulse 1.5s infinite; }
+
+/* Card — Vercel style */
+.card {
+  background:var(--canvas);
+  box-shadow:var(--shadow-sm);
+  border-radius:var(--r4);
+  overflow:hidden;
+  transition:box-shadow 0.15s;
+}
+.card:hover { box-shadow:var(--shadow-md); }
+
+.card-hd {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:var(--sp4) var(--sp5);
+  border-bottom:1px solid var(--ink-5);
+}
+.card-title { font-size:14px; font-weight:600; color:var(--ink); letter-spacing:-0.2px; }
+.card-desc { font-size:12px; color:var(--ink-3); margin-top:2px; }
+
+/* ─── PAGE SHELL ─────────────────────────────────────────── */
+.page { display:none; padding:var(--sp7); }
+.page.active { display:block; }
+
+.pg-hd {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  margin-bottom:var(--sp7);
+}
+.pg-title {
+  font-size:26px; font-weight:700;
+  color:var(--ink); letter-spacing:-0.8px; line-height:1.1;
+}
+.pg-sub {
+  font-size:14px; color:var(--ink-3);
+  margin-top:4px; letter-spacing:-0.1px;
+}
+
+/* ─── DASHBOARD ─────────────────────────────────────────── */
+
+/* Metric cards */
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--sp4);
+  margin-bottom:var(--sp6);
+}
+
+.metric {
+  background:var(--canvas);
+  box-shadow:var(--shadow-sm);
+  border-radius:var(--r4);
+  padding:var(--sp5);
+  transition:box-shadow 0.15s;
+}
+.metric:hover { box-shadow:var(--shadow-md); }
+.metric.feat {
+  background:var(--teal);
+  box-shadow: 0 0 0 1px rgba(13,148,136,0.2), 0 4px 12px rgba(13,148,136,0.2);
+}
+
+.metric-label {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:11px; font-weight:600;
+  letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:var(--sp3);
+}
+.metric.feat .metric-label { color:rgba(255,255,255,0.7); }
+
+.metric-icon {
+  width:22px; height:22px;
+  background:var(--canvas-2);
+  border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center;
+}
+.metric-icon svg { width:12px; height:12px; stroke:var(--ink-3); stroke-width:1.8; fill:none; }
+.metric.feat .metric-icon { background:rgba(255,255,255,0.2); }
+.metric.feat .metric-icon svg { stroke:#fff; }
+
+.metric-val {
+  font-size:32px; font-weight:700;
+  letter-spacing:-1.5px; color:var(--ink);
+  line-height:1; margin-bottom:6px;
+  font-variant-numeric:tabular-nums;
+}
+.metric.feat .metric-val { color:#fff; }
+
+.metric-delta {
+  font-size:12px; font-weight:500;
+  color:var(--ink-3);
+  display:flex; align-items:center; gap:4px;
+}
+.metric.feat .metric-delta { color:rgba(255,255,255,0.7); }
+.up { color:var(--green) !important; }
+.warn { color:var(--amber) !important; }
+
+/* Two-col */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp4); margin-bottom:var(--sp4); }
+.two-col.w65 { grid-template-columns:3fr 2fr; }
+
+/* Segment bar */
+.seg-bar {
+  display:flex; height:8px;
+  border-radius:4px; overflow:hidden; gap:2px;
+  margin-bottom:var(--sp4);
+}
+.seg { border-radius:2px; transition:flex 0.8s cubic-bezier(0.16,1,0.3,1); }
+
+.seg-legend {
+  display:grid; grid-template-columns:1fr 1fr; gap:var(--sp2) var(--sp5);
+}
+.seg-item {
+  display:flex; align-items:center; gap:var(--sp2);
+  font-size:13px; color:var(--ink-2);
+}
+.seg-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.seg-count { margin-left:auto; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+
+/* Impact row */
+.impact-row {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:var(--sp3);
+  margin-top:var(--sp5); padding-top:var(--sp5);
+  border-top:1px solid var(--ink-5);
+}
+.impact-cell { text-align:center; }
+.impact-num {
+  font-size:24px; font-weight:700;
+  letter-spacing:-1px; line-height:1;
+  margin-bottom:3px; font-variant-numeric:tabular-nums;
+}
+.impact-label { font-size:11px; color:var(--ink-3); line-height:1.4; }
+
+/* Activity feed */
+.feed { padding:var(--sp2) 0; }
+.feed-item {
+  display:flex; align-items:flex-start; gap:var(--sp3);
+  padding:var(--sp3) var(--sp5);
+  transition:background 0.1s; cursor:default;
+}
+.feed-item:hover { background:var(--canvas-2); }
+
+.feed-icon {
+  width:26px; height:26px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:1px;
+}
+.feed-icon svg { width:12px; height:12px; stroke-width:2; fill:none; }
+.feed-icon.send { background:var(--blue-lt); }
+.feed-icon.send svg { stroke:var(--blue); }
+.feed-icon.donor { background:var(--green-lt); }
+.feed-icon.donor svg { stroke:var(--green); }
+.feed-icon.grant { background:var(--teal-lt); }
+.feed-icon.grant svg { stroke:var(--teal); }
+
+.feed-body { flex:1; }
+.feed-text { font-size:13px; color:var(--ink-2); line-height:1.4; }
+.feed-text strong { color:var(--ink); font-weight:500; }
+.feed-time { font-size:11px; color:var(--ink-4); margin-top:2px; }
+
+/* Grant teaser */
+.grant-card {
+  background:var(--canvas);
+  box-shadow:var(--shadow-md);
+  border-radius:var(--r5);
+  padding:var(--sp7) var(--sp7);
+  display:grid; grid-template-columns:1fr auto;
+  gap:var(--sp8); align-items:center;
+  margin-top:var(--sp4);
+  border-top:3px solid var(--teal);
+  position:relative; overflow:hidden;
+}
+.grant-card::before {
+  content:'';
+  position:absolute; top:0; right:0;
+  width:320px; height:100%;
+  background:radial-gradient(ellipse 80% 100% at 100% 50%, var(--teal-dim), transparent 70%);
+  pointer-events:none;
+}
+
+.grant-label {
+  font-size:10px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:var(--sp3);
+}
+.grant-title {
+  font-size:22px; font-weight:700;
+  letter-spacing:-0.6px; color:var(--ink);
+  margin-bottom:var(--sp3); line-height:1.2;
+}
+.grant-body { font-size:14px; color:var(--ink-2); line-height:1.65; margin-bottom:var(--sp4); max-width:480px; }
+.grant-tags { display:flex; flex-wrap:wrap; gap:var(--sp2); }
+.grant-tag {
+  padding:3px 10px; font-size:11px; color:var(--ink-3);
+  background:var(--canvas-2); box-shadow:var(--shadow-xs);
+  border-radius:20px;
+}
+.grant-amount {
+  font-size:48px; font-weight:700;
+  letter-spacing:-2.5px; color:var(--teal);
+  line-height:1; margin-bottom:4px; font-variant-numeric:tabular-nums;
+}
+.grant-amount-sub { font-size:12px; color:var(--ink-3); margin-bottom:var(--sp3); }
+
+/* ─── DATABASE ───────────────────────────────────────────── */
+.db-bar {
+  display:flex; align-items:center; gap:var(--sp3);
+  margin-bottom:var(--sp4);
+}
+
+.search-input-wrap {
+  flex:1; position:relative;
+}
+.search-input-wrap svg {
+  position:absolute; left:var(--sp3); top:50%; transform:translateY(-50%);
+  width:14px; height:14px; stroke:var(--ink-3); stroke-width:1.8; fill:none; pointer-events:none;
+}
+.search-input {
+  width:100%; background:var(--canvas);
+  box-shadow:var(--shadow-xs); border:none;
+  border-radius:var(--r2); color:var(--ink);
+  font-family:var(--font); font-size:13px; font-weight:400;
+  padding:8px var(--sp3) 8px 34px;
+  outline:none; transition:box-shadow 0.12s; letter-spacing:-0.1px;
+}
+.search-input::placeholder { color:var(--ink-4); }
+.search-input:focus { box-shadow:var(--shadow-sm), var(--shadow-focus); }
+
+.ftabs {
+  display:flex; gap:2px;
+  background:var(--canvas-2);
+  box-shadow:var(--shadow-xs);
+  border-radius:var(--r2); padding:3px;
+}
+.ftab {
+  padding:5px var(--sp3); font-size:12px; font-weight:400;
+  border-radius:4px; border:none; background:transparent;
+  color:var(--ink-3); cursor:pointer;
+  transition:all 0.12s; white-space:nowrap; letter-spacing:-0.1px;
+}
+.ftab.active {
+  background:var(--canvas);
+  color:var(--ink); font-weight:500;
+  box-shadow:var(--shadow-sm);
+}
+
+/* Table */
+.tbl {
+  background:var(--canvas);
+  box-shadow:var(--shadow-sm);
+  border-radius:var(--r4); overflow:hidden;
+}
+table { width:100%; border-collapse:collapse; }
+thead { background:var(--canvas-2); }
+th {
+  padding:var(--sp3) var(--sp4);
+  text-align:left; font-size:11px; font-weight:600;
+  letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--ink-3); border-bottom:1px solid var(--ink-5);
+}
+td {
+  padding:var(--sp3) var(--sp4); font-size:13px;
+  color:var(--ink-2); border-bottom:1px solid var(--ink-5);
+  vertical-align:middle;
+}
+tr:last-child td { border-bottom:none; }
+tbody tr { transition:background 0.1s; cursor:pointer; }
+tbody tr:hover { background:var(--canvas-2); }
+
+.dn { font-size:13px; font-weight:500; color:var(--ink); letter-spacing:-0.1px; }
+.de { font-size:11px; color:var(--ink-3); margin-top:1px; }
+.amt { font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+
+.row-btn {
+  padding:4px 12px; font-size:11px; font-weight:500;
+  border-radius:var(--r1); background:var(--canvas);
+  box-shadow:var(--shadow-xs); border:none; cursor:pointer;
+  color:var(--teal); transition:all 0.12s; letter-spacing:-0.1px;
+}
+.row-btn:hover { box-shadow:var(--shadow-sm); background:var(--teal-lt); }
+
+/* ─── OUTREACH ENGINE ────────────────────────────────────── */
+.outreach-grid {
+  display:grid; grid-template-columns:272px 1fr; gap:var(--sp4);
+}
+
+.seg-list { display:flex; flex-direction:column; gap:var(--sp2); }
+.seg-card {
+  background:var(--canvas); box-shadow:var(--shadow-sm);
+  border-radius:var(--r4); padding:var(--sp4);
+  cursor:pointer; transition:all 0.15s;
+  border-left:3px solid transparent;
+}
+.seg-card:hover { box-shadow:var(--shadow-md); border-left-color:var(--teal); }
+.seg-card.sel { border-left-color:var(--teal); background:var(--teal-lt); box-shadow:var(--shadow-md); }
+
+.seg-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--sp2); }
+.seg-name { font-size:13px; font-weight:600; color:var(--ink); letter-spacing:-0.2px; }
+.seg-badge {
+  font-size:11px; font-weight:600; padding:1px 8px;
+  border-radius:20px; background:var(--canvas-3); color:var(--ink-3);
+}
+.seg-card.sel .seg-badge { background:var(--teal); color:#fff; }
+.seg-desc { font-size:12px; color:var(--ink-3); line-height:1.5; margin-bottom:var(--sp2); }
+.seg-potential { font-size:12px; font-weight:600; color:var(--green); display:flex; align-items:center; gap:4px; }
+
+/* Sequence */
+.seq-row {
+  display:flex; gap:var(--sp2);
+  margin-top:var(--sp5); overflow-x:auto; padding-bottom:var(--sp2);
+}
+.touch-card {
+  min-width:96px;
+  background:var(--canvas); box-shadow:var(--shadow-sm);
+  border-radius:var(--r3); padding:var(--sp3);
+  flex-shrink:0; position:relative; transition:all 0.15s;
+}
+.touch-card::after {
+  content:'→'; position:absolute; right:-14px; top:50%;
+  transform:translateY(-50%); color:var(--ink-4); font-size:11px;
+}
+.touch-card:last-child::after { display:none; }
+.touch-card.active { border-left:2px solid var(--teal); background:var(--teal-lt); }
+.touch-day { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-4); margin-bottom:3px; }
+.touch-card.active .touch-day { color:var(--teal); }
+.touch-type { font-size:11px; font-weight:600; color:var(--ink); }
+.touch-ch { font-size:10px; color:var(--ink-3); }
+
+/* Composer */
+.composer {
+  background:var(--canvas); box-shadow:var(--shadow-sm);
+  border-radius:var(--r4); display:flex; flex-direction:column; overflow:hidden;
+  transition:box-shadow 0.15s;
+}
+.composer:hover { box-shadow:var(--shadow-md); }
+
+.composer-hd {
+  padding:var(--sp4) var(--sp5); border-bottom:1px solid var(--ink-5);
+  background:var(--canvas-2);
+}
+.composer-title { font-size:14px; font-weight:600; color:var(--ink); letter-spacing:-0.2px; }
+.composer-sub { font-size:12px; color:var(--ink-3); margin-top:2px; }
+
+.composer-ctrl {
+  display:flex; align-items:center; gap:var(--sp3);
+  padding:var(--sp3) var(--sp5); border-bottom:1px solid var(--ink-5);
+}
+.tone-sel {
+  flex:1; padding:7px var(--sp3);
+  background:var(--canvas); box-shadow:var(--shadow-xs);
+  border:none; border-radius:var(--r2);
+  font-family:var(--font); font-size:13px; color:var(--ink);
+  outline:none; cursor:pointer; transition:box-shadow 0.12s;
+}
+.tone-sel:focus { box-shadow:var(--shadow-sm), var(--shadow-focus); }
+
+.composer-body { flex:1; padding:var(--sp5); min-height:280px; }
+
+.empty-st {
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  min-height:240px; gap:var(--sp3); text-align:center;
+}
+.empty-icon {
+  width:44px; height:44px; background:var(--canvas-2);
+  box-shadow:var(--shadow-xs); border-radius:var(--r4);
+  display:flex; align-items:center; justify-content:center;
+}
+.empty-icon svg { width:20px; height:20px; stroke:var(--ink-3); stroke-width:1.5; fill:none; }
+.empty-title { font-size:13px; font-weight:500; color:var(--ink-2); letter-spacing:-0.1px; }
+.empty-sub { font-size:12px; color:var(--ink-3); max-width:220px; line-height:1.5; }
+
+.gen-st {
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  min-height:240px; gap:var(--sp3);
+}
+.gen-spin {
+  width:28px; height:28px;
+  border:2px solid var(--ink-5); border-top-color:var(--teal);
+  border-radius:50%; animation:spin 0.7s linear infinite;
+}
+.gen-step { font-size:12px; color:var(--ink-3); transition:color 0.2s; }
+.gen-step.cur { color:var(--teal); font-weight:500; }
+
+.email-out { display:none; animation:fadeUp 0.3s ease; }
+.email-out.show { display:block; }
+
+.ef {
+  display:flex; gap:var(--sp3); padding-bottom:var(--sp3);
+  margin-bottom:var(--sp3); border-bottom:1px solid var(--ink-5); font-size:13px;
+}
+.ef-lbl { font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-4); width:52px; flex-shrink:0; padding-top:1px; }
+.ef-val { color:var(--ink); }
+.email-body-text { font-size:13px; color:var(--ink-2); line-height:1.8; white-space:pre-wrap; margin-top:var(--sp4); }
+
+.composer-ft {
+  padding:var(--sp3) var(--sp5); border-top:1px solid var(--ink-5);
+  background:var(--canvas-2);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.composer-note { font-size:11px; color:var(--ink-4); }
+
+.typing::after { content:'|'; animation:blink 0.7s infinite; color:var(--teal); }
+
+/* ─── COMMUNICATIONS ─────────────────────────────────────── */
+.comm-grid { display:grid; grid-template-columns:248px 1fr; gap:var(--sp4); }
+
+.tmpl-list { display:flex; flex-direction:column; gap:var(--sp2); }
+.tmpl-card {
+  background:var(--canvas); box-shadow:var(--shadow-sm);
+  border-radius:var(--r4); padding:var(--sp4);
+  cursor:pointer; transition:all 0.15s;
+  border-left:3px solid transparent;
+}
+.tmpl-card:hover { box-shadow:var(--shadow-md); border-left-color:var(--teal); }
+.tmpl-card.sel { border-left-color:var(--teal); background:var(--teal-lt); }
+
+.tmpl-type { font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:var(--sp2); }
+.tmpl-name { font-size:13px; font-weight:600; color:var(--ink); letter-spacing:-0.2px; margin-bottom:3px; }
+.tmpl-desc { font-size:11px; color:var(--ink-3); line-height:1.5; margin-bottom:var(--sp2); }
+.tmpl-sched { font-size:11px; color:var(--ink-4); display:flex; align-items:center; gap:4px; }
+.tmpl-sched svg { width:11px; height:11px; stroke:currentColor; stroke-width:1.8; fill:none; }
+
+/* Email viewer */
+.email-viewer {
+  background:var(--canvas); box-shadow:var(--shadow-sm);
+  border-radius:var(--r4); overflow:hidden; display:flex; flex-direction:column;
+  transition:box-shadow 0.15s;
+}
+.email-viewer:hover { box-shadow:var(--shadow-md); }
+
+.ev-chrome {
+  background:var(--canvas-2); border-bottom:1px solid var(--ink-5);
+  padding:var(--sp4) var(--sp5);
+}
+.ev-from { font-size:11px; color:var(--ink-3); margin-bottom:3px; }
+.ev-subj { font-size:14px; font-weight:600; color:var(--ink); letter-spacing:-0.2px; }
+
+.ev-body { padding:var(--sp7) var(--sp7); flex:1; overflow-y:auto; }
+.ev-greet { font-size:17px; font-weight:500; color:var(--ink); margin-bottom:var(--sp4); letter-spacing:-0.2px; }
+.ev-text { font-size:14px; color:var(--ink-2); line-height:1.8; margin-bottom:var(--sp5); }
+
+.ev-stat {
+  display:flex; gap:var(--sp5);
+  background:var(--teal-lt); border-left:3px solid var(--teal);
+  border-radius:0 var(--r3) var(--r3) 0;
+  padding:var(--sp4) var(--sp5); margin-bottom:var(--sp5);
+}
+.ev-stat-num {
+  font-size:36px; font-weight:700; letter-spacing:-2px;
+  color:var(--teal); line-height:1; font-variant-numeric:tabular-nums;
+}
+.ev-stat-lbl { font-size:13px; color:var(--ink-2); line-height:1.5; padding-top:2px; }
+
+.ev-cta {
+  display:inline-block; padding:var(--sp3) var(--sp6);
+  background:var(--teal); color:#fff; border-radius:var(--r3);
+  font-size:13px; font-weight:600; margin-bottom:var(--sp5);
+  text-decoration:none; letter-spacing:-0.1px;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.25);
+}
+.ev-sign { font-size:13px; color:var(--ink-2); line-height:1.7; }
+
+.ev-ft {
+  padding:var(--sp3) var(--sp5); border-top:1px solid var(--ink-5);
+  background:var(--canvas-2);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.ev-meta { font-size:11px; color:var(--ink-4); }
+
+/* ─── KEYFRAMES ─────────────────────────────────────────── */
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.6; transform:scale(0.85); } }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">First Place</div>
+        <div class="brand-tagline">Donor Platform</div>
+      </div>
+    </div>
+    <div class="search-bar" onclick="alert('⌘K — Command palette')">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="search-bar-label">Search donors...</span>
+      <div class="search-kbd"><span class="kbd">⌘</span><span class="kbd">K</span></div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Platform</div>
+    <button class="nav-item active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+    <button class="nav-item" onclick="nav('database',this)">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      Donor Database
+      <span class="nav-count">312</span>
+    </button>
+    <button class="nav-item" onclick="nav('outreach',this)">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Outreach Engine
+      <span class="nav-count">3</span>
+    </button>
+    <button class="nav-item" onclick="nav('comms',this)">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Communications
+    </button>
+  </div>
+
+  <div class="nav-section" style="margin-top:var(--sp4)">
+    <div class="nav-label">Phase 2</div>
+    <button class="nav-item dim">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Grant Intelligence
+      <span class="nav-count-gray">$247K</span>
+    </button>
+    <button class="nav-item dim">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Revenue Analytics
+    </button>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">WW</div>
+      <div>
+        <div class="user-name">Whitney Wilson</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─────────────────────────────────────────────── -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-crumb">
+      <span>First Place</span>
+      <span class="topbar-slash">/</span>
+      <span class="topbar-crumb-active" id="tt">Overview</span>
+    </div>
+    <div class="topbar-right">
+      <span style="font-size:12px;color:var(--ink-3)">May 2026</span>
+      <button class="btn btn-ghost">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Export
+      </button>
+      <button class="btn btn-teal">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Donor
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ══════════════════════════════════════════ -->
+  <div class="page active" id="p-dashboard">
+    <div class="pg-hd">
+      <div>
+        <div class="pg-title">Donor Intelligence</div>
+        <div class="pg-sub">Phase 1 · Live platform · First Place School, Seattle WA</div>
+      </div>
+      <span class="pill pill-live">Live</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric feat">
+        <div class="metric-label">Total Donors<div class="metric-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div></div>
+        <div class="metric-val">312</div>
+        <div class="metric-delta">Fully catalogued</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Active Donors<div class="metric-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div>
+        <div class="metric-val">147</div>
+        <div class="metric-delta up">↑ 47% of database</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Lapsed — At Risk<div class="metric-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div>
+        <div class="metric-val">129</div>
+        <div class="metric-delta warn">⚠ Require outreach</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Recovery Potential<div class="metric-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div>
+        <div class="metric-val">$48K</div>
+        <div class="metric-delta up">↑ Year 1 conservative</div>
+      </div>
+    </div>
+
+    <div class="two-col w65">
+      <div class="card">
+        <div class="card-hd">
+          <div>
+            <div class="card-title">Donor Status Breakdown</div>
+            <div class="card-desc">312 donors · segmented by engagement status</div>
+          </div>
+          <button class="btn btn-ghost" onclick="nav('database',document.querySelector('[onclick*=database]'))">View all</button>
+        </div>
+        <div style="padding:var(--sp5)">
+          <div class="seg-bar">
+            <div class="seg" style="background:var(--green);flex:47"></div>
+            <div class="seg" style="background:var(--amber);flex:23"></div>
+            <div class="seg" style="background:var(--red);flex:18"></div>
+            <div class="seg" style="background:var(--ink-5);flex:12"></div>
+          </div>
+          <div class="seg-legend">
+            <div class="seg-item"><div class="seg-dot" style="background:var(--green)"></div>Active<span class="seg-count">147</span></div>
+            <div class="seg-item"><div class="seg-dot" style="background:var(--amber)"></div>Lapsed 1yr<span class="seg-count">72</span></div>
+            <div class="seg-item"><div class="seg-dot" style="background:var(--red)"></div>Lapsed 2yr+<span class="seg-count">57</span></div>
+            <div class="seg-item"><div class="seg-dot" style="background:var(--ink-4)"></div>Never contacted<span class="seg-count">36</span></div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-cell">
+              <div class="impact-num" style="color:var(--green)">$31K</div>
+              <div class="impact-label">10% lapsed reactivation</div>
+            </div>
+            <div class="impact-cell">
+              <div class="impact-num" style="color:var(--teal)">$17K</div>
+              <div class="impact-label">Active retention lift</div>
+            </div>
+            <div class="impact-cell">
+              <div class="impact-num" style="color:var(--ink-2)">$8K</div>
+              <div class="impact-label">New donor acquisition</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <div><div class="card-title">Activity Feed</div><div class="card-desc">Live platform events</div></div>
+          <span class="pill pill-live">Live</span>
+        </div>
+        <div class="feed">
+          <div class="feed-item">
+            <div class="feed-icon send"><svg viewBox="0 0 24 24" stroke="currentColor"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+            <div class="feed-body">
+              <div class="feed-text"><strong>8-touch sequence launched</strong> — Lapsed 1yr · 72 donors enrolled</div>
+              <div class="feed-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-icon donor"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="feed-body">
+              <div class="feed-text"><strong>Margaret Chen</strong> responded — interested in resuming monthly giving</div>
+              <div class="feed-time">18 min ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-icon donor"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="feed-body">
+              <div class="feed-text"><strong>Robert & Susan Okafor</strong> — thank-you delivered after $500 gift</div>
+              <div class="feed-time">1 hr ago</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-icon send"><svg viewBox="0 0 24 24" stroke="currentColor"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+            <div class="feed-body">
+              <div class="feed-text"><strong>Spring impact update</strong> sent to 147 active donors</div>
+              <div class="feed-time">Yesterday 9:12 AM</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-icon grant"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="feed-body">
+              <div class="feed-text"><strong>3 grant opportunities</strong> identified — Phase 2 preview · $247K total</div>
+              <div class="feed-time">Yesterday 8:45 AM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grant-card">
+      <div>
+        <div class="grant-label">Phase 2 — Grant Intelligence</div>
+        <div class="grant-title">3 grants identified.<br>$247K in total opportunity.</div>
+        <div class="grant-body">Our AI continuously scans foundation databases, government grant portals, and corporate giving programs aligned with First Place's mission — delivering a weekly ranked opportunity feed with deadline tracking and fit scoring.</div>
+        <div class="grant-tags">
+          <span class="grant-tag">Early Childhood Education</span>
+          <span class="grant-tag">Homeless Families</span>
+          <span class="grant-tag">Seattle / King County</span>
+          <span class="grant-tag">Affordable Housing</span>
+        </div>
+      </div>
+      <div style="text-align:center;flex-shrink:0;position:relative;z-index:1">
+        <div class="grant-amount">$247K</div>
+        <div class="grant-amount-sub">in identified grant value</div>
+        <button class="btn btn-teal" style="width:100%;justify-content:center;padding:10px">Unlock Phase 2 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DATABASE ═══════════════════════════════════════════ -->
+  <div class="page" id="p-database">
+    <div class="pg-hd">
+      <div><div class="pg-title">Donor Database</div><div class="pg-sub">312 donors · searchable · click any row to view profile</div></div>
+      <button class="btn btn-teal"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Donor</button>
+    </div>
+    <div class="db-bar">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" type="text" placeholder="Search donors, email, amount..." oninput="filterDB(this.value)">
+      </div>
+      <div class="ftabs">
+        <button class="ftab active" onclick="filterSt('all',this)">All · 312</button>
+        <button class="ftab" onclick="filterSt('active',this)">Active · 147</button>
+        <button class="ftab" onclick="filterSt('lapsed1',this)">Lapsed 1yr · 72</button>
+        <button class="ftab" onclick="filterSt('lapsed2',this)">Lapsed 2yr+ · 57</button>
+        <button class="ftab" onclick="filterSt('never',this)">Never · 36</button>
+      </div>
+    </div>
+    <div class="tbl">
+      <table><thead><tr><th>Donor</th><th>Status</th><th>Last Gift</th><th>Total Given</th><th>Last Contact</th><th></th></tr></thead>
+      <tbody id="db-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ═══ OUTREACH ENGINE ════════════════════════════════════ -->
+  <div class="page" id="p-outreach">
+    <div class="pg-hd">
+      <div><div class="pg-title">AI Outreach Engine</div><div class="pg-sub">Select a segment · generate personalized outreach · review the 8-touch sequence</div></div>
+    </div>
+    <div class="outreach-grid">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-4);margin-bottom:var(--sp3)">Donor Segments</div>
+        <div class="seg-list">
+          <div class="seg-card sel" onclick="selSeg('lapsed1',this)">
+            <div class="seg-top"><div class="seg-name">Lapsed — 1 Year</div><div class="seg-badge">72</div></div>
+            <div class="seg-desc">Highest re-engagement likelihood. Gave 12–24 months ago. Avg prior gift $285.</div>
+            <div class="seg-potential">↑ $20,520 recovery potential</div>
+          </div>
+          <div class="seg-card" onclick="selSeg('lapsed2',this)">
+            <div class="seg-top"><div class="seg-name">Lapsed — 2+ Years</div><div class="seg-badge">57</div></div>
+            <div class="seg-desc">Long-term lapsed. Strong prior giving history. Warmer approach needed. Avg gift $412.</div>
+            <div class="seg-potential">↑ $23,484 recovery potential</div>
+          </div>
+          <div class="seg-card" onclick="selSeg('never',this)">
+            <div class="seg-top"><div class="seg-name">Never Contacted</div><div class="seg-badge">36</div></div>
+            <div class="seg-desc">In database but never received outreach. Fresh warm introductions needed.</div>
+            <div class="seg-potential">↑ $4,320 first-gift potential</div>
+          </div>
+        </div>
+        <div style="margin-top:var(--sp5)">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-4);margin-bottom:var(--sp3)">8-Touch Sequence</div>
+          <div class="seq-row">
+            <div class="touch-card active"><div class="touch-day">Day 1</div><div class="touch-type">Email</div><div class="touch-ch">Personal</div></div>
+            <div class="touch-card"><div class="touch-day">Day 4</div><div class="touch-type">Story</div><div class="touch-ch">Email</div></div>
+            <div class="touch-card"><div class="touch-day">Day 10</div><div class="touch-type">LinkedIn</div><div class="touch-ch">Connect</div></div>
+            <div class="touch-card"><div class="touch-day">Day 18</div><div class="touch-type">Follow-up</div><div class="touch-ch">Email</div></div>
+            <div class="touch-card"><div class="touch-day">Day 25</div><div class="touch-type">Call</div><div class="touch-ch">Direct</div></div>
+            <div class="touch-card"><div class="touch-day">Day 33</div><div class="touch-type">Video</div><div class="touch-ch">Email</div></div>
+            <div class="touch-card"><div class="touch-day">Day 42</div><div class="touch-type">Appeal</div><div class="touch-ch">Email</div></div>
+            <div class="touch-card"><div class="touch-day">Day 50</div><div class="touch-type">Card</div><div class="touch-ch">Handwritten</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="composer-hd"><div class="composer-title">AI Email Generator</div><div class="composer-sub">Personalized per donor · review before sending</div></div>
+        <div class="composer-ctrl">
+          <select class="tone-sel" id="tone">
+            <option value="warm">Warm & Personal</option>
+            <option value="impact">Impact-Led</option>
+            <option value="urgent">Urgent & Mission-Focused</option>
+            <option value="grateful">Deeply Grateful</option>
+          </select>
+          <button class="btn btn-teal" onclick="generate()">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Generate
+          </button>
+        </div>
+        <div class="composer-body">
+          <div id="c-empty" class="empty-st">
+            <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div class="empty-title">Select a segment and generate</div>
+            <div class="empty-sub">AI writes a personalized re-engagement email for the selected segment</div>
+          </div>
+          <div id="c-gen" class="gen-st" style="display:none">
+            <div class="gen-spin"></div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:center">
+              <div class="gen-step" id="gs0">Analyzing donor segment...</div>
+              <div class="gen-step" id="gs1">Personalizing tone...</div>
+              <div class="gen-step" id="gs2">Generating subject line...</div>
+              <div class="gen-step" id="gs3">Composing body...</div>
+              <div class="gen-step" id="gs4">Applying First Place voice...</div>
+            </div>
+          </div>
+          <div id="c-out" class="email-out">
+            <div class="ef"><span class="ef-lbl">To</span><span class="ef-val" id="e-to"></span></div>
+            <div class="ef"><span class="ef-lbl">From</span><span class="ef-val">Executive Director, First Place School</span></div>
+            <div class="ef"><span class="ef-lbl">Subject</span><span class="ef-val" id="e-subj"></span></div>
+            <div class="email-body-text" id="e-body"></div>
+          </div>
+        </div>
+        <div class="composer-ft">
+          <div class="composer-note" id="c-note">Select a segment and click Generate</div>
+          <div style="display:flex;gap:var(--sp2)">
+            <button class="btn btn-ghost" id="regen" style="display:none" onclick="generate()">Regenerate</button>
+            <button class="btn btn-teal" id="approve" style="display:none" onclick="alert('✓ Sequence approved!\n\nTouch 1 scheduled for tomorrow 9:00 AM PST.\nDelivery report in 24 hours.')">Approve & Schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COMMUNICATIONS ═════════════════════════════════════ -->
+  <div class="page" id="p-comms">
+    <div class="pg-hd">
+      <div><div class="pg-title">Communication Engine</div><div class="pg-sub">AI-drafted donor communications · impact updates · thank-you flows · year-end appeals</div></div>
+      <button class="btn btn-primary">Schedule Campaign</button>
+    </div>
+    <div class="comm-grid">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-4);margin-bottom:var(--sp3)">Templates</div>
+        <div class="tmpl-list">
+          <div class="tmpl-card sel" onclick="selTmpl('impact',this)">
+            <div class="tmpl-type">Monthly</div>
+            <div class="tmpl-name">Spring Impact Update</div>
+            <div class="tmpl-desc">Program outcomes, student stories, housing milestones for active donors.</div>
+            <div class="tmpl-sched"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Next: June 1, 2026</div>
+          </div>
+          <div class="tmpl-card" onclick="selTmpl('thanks',this)">
+            <div class="tmpl-type">Triggered</div>
+            <div class="tmpl-name">Post-Donation Thank You</div>
+            <div class="tmpl-desc">Personalized within 24hrs of any donation. References gift amount and impact.</div>
+            <div class="tmpl-sched"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Triggers within 24hrs</div>
+          </div>
+          <div class="tmpl-card" onclick="selTmpl('yearend',this)">
+            <div class="tmpl-type">Annual</div>
+            <div class="tmpl-name">Year-End Giving Appeal</div>
+            <div class="tmpl-desc">Tax-deadline urgency. Year-in-review and personalized donation ask.</div>
+            <div class="tmpl-sched"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Scheduled: Nov 20, 2026</div>
+          </div>
+          <div class="tmpl-card" onclick="selTmpl('milestone',this)">
+            <div class="tmpl-type">Event</div>
+            <div class="tmpl-name">Program Milestone</div>
+            <div class="tmpl-desc">Celebrates new housing, enrollment records, graduation.</div>
+            <div class="tmpl-sched"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Triggered by events</div>
+          </div>
+        </div>
+      </div>
+      <div class="email-viewer">
+        <div class="ev-chrome">
+          <div class="ev-from">From: First Place School &lt;hello@firstplaceschool.org&gt;</div>
+          <div class="ev-subj" id="ev-subj">Spring 2026: The Families You're Helping This Season</div>
+        </div>
+        <div class="ev-body">
+          <div class="ev-greet" id="ev-greet">Dear Margaret,</div>
+          <div class="ev-text" id="ev-body">Spring has arrived at First Place — and with it, some remarkable news we've been waiting to share with you.
+
+Thanks to the continued generosity of supporters like you, we've welcomed 14 new families into our early learning program this quarter. These are families who arrived with nothing but hope — and are now watching their children thrive in a safe, nurturing environment.
+
+Your investment in First Place isn't abstract. It shows up in real moments: a three-year-old saying her first full sentence. A single mother earning her GED while her son learns to read in the classroom downstairs.</div>
+          <div class="ev-stat">
+            <div><div class="ev-stat-num" id="ev-num">14</div></div>
+            <div class="ev-stat-lbl" id="ev-stat">New families welcomed into Early Learning this spring — each one made possible by your support.</div>
+          </div>
+          <a class="ev-cta" href="#">View Our Spring Impact Report →</a>
+          <div class="ev-sign">With deep gratitude,<br><strong>Sarah Mitchell</strong><br>Executive Director, First Place School<br><span style="font-size:11px;color:var(--ink-3)">(206) 347-0699 · firstplaceschool.org</span></div>
+        </div>
+        <div class="ev-ft">
+          <div class="ev-meta">Preview · Margaret Chen · Active donor since 2019</div>
+          <div style="display:flex;gap:var(--sp2)">
+            <button class="btn btn-ghost">Edit Draft</button>
+            <button class="btn btn-teal">Approve & Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────
+const DONORS=[{n:"Margaret Chen",e:"m.chen@gmail.com",s:"active",lg:"Mar 2026",la:250,t:1840,lc:"Apr 2026"},{n:"Robert & Susan Okafor",e:"rokafor@yahoo.com",s:"active",lg:"Apr 2026",la:500,t:3200,lc:"May 2026"},{n:"David Hernandez",e:"dhernandez@outlook.com",s:"active",lg:"Jan 2026",la:100,t:620,lc:"Mar 2026"},{n:"Patricia Nguyen",e:"p.nguyen@gmail.com",s:"active",lg:"Feb 2026",la:75,t:450,lc:"Apr 2026"},{n:"James & Carol Whitfield",e:"jwhitfield@hotmail.com",s:"active",lg:"Mar 2026",la:1000,t:7500,lc:"Mar 2026"},{n:"Angela Robinson",e:"arobinson@outlook.com",s:"active",lg:"May 2026",la:350,t:2100,lc:"May 2026"},{n:"William & Janet Murphy",e:"wjmurphy@gmail.com",s:"active",lg:"Apr 2026",la:750,t:5400,lc:"Apr 2026"},{n:"Amara Diallo",e:"amara.d@gmail.com",s:"lapsed1",lg:"Mar 2025",la:150,t:890,lc:"Mar 2025"},{n:"Thomas Burke",e:"tburke@comcast.net",s:"lapsed1",lg:"Apr 2025",la:200,t:1200,lc:"Apr 2025"},{n:"Linda & Raymond Park",e:"lrpark@gmail.com",s:"lapsed1",lg:"Jan 2025",la:300,t:2100,lc:"Feb 2025"},{n:"Keisha Johnson",e:"kjohnson@aol.com",s:"lapsed1",lg:"May 2025",la:50,t:325,lc:"May 2025"},{n:"Michael Steinberg",e:"msteinberg@hotmail.com",s:"lapsed1",lg:"Feb 2025",la:500,t:3800,lc:"Mar 2025"},{n:"Yolanda Freeman",e:"yfreeman@yahoo.com",s:"lapsed1",lg:"Jun 2025",la:125,t:875,lc:"Jun 2025"},{n:"Barbara Yamamoto",e:"byamamoto@gmail.com",s:"lapsed2",lg:"Jun 2023",la:250,t:1650,lc:"Jun 2023"},{n:"George & Helen Torres",e:"ghtorres@outlook.com",s:"lapsed2",lg:"Nov 2022",la:400,t:2800,lc:"Dec 2022"},{n:"Dorothy Washington",e:"d.washington@gmail.com",s:"lapsed2",lg:"Sep 2023",la:100,t:750,lc:"Sep 2023"},{n:"Frank Kowalski",e:"fkowalski@yahoo.com",s:"lapsed2",lg:"Mar 2023",la:75,t:525,lc:"Apr 2023"},{n:"Samuel Peterson",e:"speterson@comcast.net",s:"lapsed2",lg:"Aug 2023",la:200,t:1200,lc:"Aug 2023"},{n:"Sandra & Mark Patel",e:"smpatel@hotmail.com",s:"never",lg:"—",la:0,t:0,lc:"Never"},{n:"Christopher Lee",e:"c.lee@gmail.com",s:"never",lg:"—",la:0,t:0,lc:"Never"}];
+
+const PILL={active:'pill-green',lapsed1:'pill-amber',lapsed2:'pill-red',never:'pill-gray'};
+const PILL_LBL={active:'Active',lapsed1:'Lapsed 1yr',lapsed2:'Lapsed 2yr+',never:'Never contacted'};
+
+let dbF='all',dbQ='';
+
+function renderDB(){
+  const tbody=document.getElementById('db-tbody');
+  const data=DONORS.filter(d=>{
+    const ms=dbF==='all'||d.s===dbF;
+    const mq=!dbQ||d.n.toLowerCase().includes(dbQ)||d.e.toLowerCase().includes(dbQ);
+    return ms&&mq;
+  });
+  tbody.innerHTML=data.map(d=>`
+    <tr>
+      <td><div class="dn">${d.n}</div><div class="de">${d.e}</div></td>
+      <td><span class="pill ${PILL[d.s]}">${PILL_LBL[d.s]}</span></td>
+      <td>${d.la>0?`<span class="amt">$${d.la.toLocaleString()}</span><br><span style="font-size:11px;color:var(--ink-3)">${d.lg}</span>`:'—'}</td>
+      <td>${d.t>0?`<span class="amt">$${d.t.toLocaleString()}</span>`:'—'}</td>
+      <td>${d.lc}</td>
+      <td><button class="row-btn" onclick="event.stopPropagation();alert('${d.s!=='active'?'Re-engagement sequence started':'Thank-you queued'} for ${d.n}')">${d.s!=='active'?'Re-engage':'Send Thanks'}</button></td>
+    </tr>`).join('');
+}
+
+function filterSt(s,btn){dbF=s;document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderDB();}
+function filterDB(v){dbQ=v.toLowerCase();renderDB();}
+
+const PM={dashboard:'Overview',database:'Donor Database',outreach:'Outreach Engine',comms:'Communications'};
+function nav(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('tt').textContent=PM[id]||id;
+  if(id==='database')renderDB();
+}
+
+let curSeg='lapsed1';
+function selSeg(s,el){curSeg=s;document.querySelectorAll('.seg-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');resetComposer();}
+function resetComposer(){document.getElementById('c-empty').style.display='flex';document.getElementById('c-gen').style.display='none';document.getElementById('c-out').classList.remove('show');document.getElementById('approve').style.display='none';document.getElementById('regen').style.display='none';}
+
+const EMAILS={lapsed1:{warm:{subj:"We've been thinking of you, {{n}} — and the families you helped",body:`Dear {{n}},
+
+It's been a while since we've been in touch, and I've been meaning to reach out personally.
+
+Over the past year, so much has happened at First Place that I wish you could have seen firsthand. We welcomed 28 new families into our early learning program. Six families transitioned from our transitional housing into permanent homes at Imani Village. And our preschool students — kids who arrived uncertain and quiet — are now leading circle time.
+
+You helped make all of that possible. Even if it's been a while since your last gift, your generosity is woven into what First Place has become.
+
+I'm reaching out because we'd love to welcome you back into our community. A gift at any level — even $50 — directly funds a week of breakfast, lunch, and enrichment activities for a child in our program.
+
+Would you consider rejoining us this spring?
+
+With deep gratitude,
+Sarah Mitchell
+Executive Director, First Place School`},impact:{subj:"{{n}} — here's what your support made possible, and what we still need",body:`Dear {{n}},
+
+Numbers tell part of the story. Let me share ours.
+
+This past year at First Place:
+• 14 new families enrolled in Early Learning
+• 6 families moved into permanent housing
+• 23 parents completed job training programs
+• 312 children received daily nutritious meals
+
+Every one of these outcomes traces back to donors like you — people who believed a safe space for Seattle's most vulnerable families was worth investing in.
+
+Your last gift mattered. Deeply. And we're hoping you'll consider making your impact felt again.
+
+We have 36 families on our waitlist right now. Each month we can't serve them is a month they go without.
+
+Would you be willing to help us reach them?
+
+With hope,
+Sarah Mitchell`}},lapsed2:{warm:{subj:"It's been too long, {{n}} — here's what changed at First Place",body:`Dear {{n}},
+
+I want to be direct: it's been two years, and I'm sorry we haven't stayed in better touch. That's on us — and it's exactly why we built this platform.
+
+A lot has changed at First Place since you last gave. We opened Nhon's Place, adding 12 units of permanent affordable housing. We launched a new job readiness track for parents. And this year, we served more families than any year in our 35-year history.
+
+I'd love to ask if you'd consider returning as a First Place supporter.
+
+Warmly,
+Sarah Mitchell
+Executive Director`}},never:{warm:{subj:"{{n}}, someone thought you should know about First Place",body:`Dear {{n}},
+
+Someone who cares about both of us thought we should meet.
+
+We are a private nonprofit school and social service agency in Seattle's Columbia City neighborhood. For 35 years, we've worked alongside homeless families — providing early childhood education, permanent housing, and the wraparound support that helps families break the cycle of poverty for good.
+
+If that resonates, I'd love to connect.
+
+Thank you for your time,
+Sarah Mitchell
+Executive Director, First Place School`}}};
+
+function generate(){
+  const tone=document.getElementById('tone').value;
+  const tKey=tone==='impact'&&curSeg==='lapsed1'?'impact':'warm';
+  const tmpl=EMAILS[curSeg]?.[tKey]||EMAILS.lapsed1.warm;
+  document.getElementById('c-empty').style.display='none';
+  document.getElementById('c-out').classList.remove('show');
+  document.getElementById('approve').style.display='none';
+  document.getElementById('regen').style.display='none';
+  document.getElementById('c-gen').style.display='flex';
+  const names={lapsed1:'Margaret',lapsed2:'Barbara',never:'Christopher'};
+  const toLbl={lapsed1:'Lapsed 1yr · 72 recipients',lapsed2:'Lapsed 2yr+ · 57 recipients',never:'Never Contacted · 36 recipients'};
+  const name=names[curSeg];
+  const steps=document.querySelectorAll('.gen-step');
+  let si=0;
+  const iv=setInterval(()=>{steps.forEach(s=>s.classList.remove('cur'));if(si<steps.length)steps[si].classList.add('cur');si++;if(si>steps.length){clearInterval(iv);showEmail(tmpl,name,toLbl[curSeg]);}},420);
+}
+
+function showEmail(tmpl,name,toLbl){
+  document.getElementById('c-gen').style.display='none';
+  document.getElementById('e-to').textContent=toLbl;
+  document.getElementById('e-subj').textContent=tmpl.subj.replace(/{{n}}/g,name);
+  const body=tmpl.body.replace(/{{n}}/g,name);
+  const bodyEl=document.getElementById('e-body');
+  bodyEl.textContent='';bodyEl.classList.add('typing');
+  document.getElementById('c-out').classList.add('show');
+  let i=0;
+  const iv=setInterval(()=>{if(i<body.length){bodyEl.textContent+=body[i];i++;}else{clearInterval(iv);bodyEl.classList.remove('typing');document.getElementById('approve').style.display='inline-flex';document.getElementById('regen').style.display='inline-flex';document.getElementById('c-note').textContent='Generated · '+toLbl+' · Review before sending';}},7);
+}
+
+const TMPLS={impact:{subj:"Spring 2026: The Families You're Helping This Season",greet:"Dear Margaret,",body:`Spring has arrived at First Place — and with it, some remarkable news we've been waiting to share with you.
+
+Thanks to the continued generosity of supporters like you, we've welcomed 14 new families into our early learning program this quarter. These are families who arrived with nothing but hope — and are now watching their children thrive in a safe, nurturing environment.
+
+Your investment in First Place isn't abstract. It shows up in real moments: a three-year-old saying her first full sentence. A single mother earning her GED while her son learns to read in the classroom downstairs.`,num:"14",stat:"New families welcomed into Early Learning this spring — each one made possible by your support."},thanks:{subj:"Margaret — your gift of $250 just changed a family's week",greet:"Dear Margaret,",body:`Thank you. Those two words don't feel like enough — but they're where we start.
+
+Your gift of $250 arrived at exactly the right moment. We're mid-quarter, our spring meal program is running at full capacity, and every dollar that comes in directly supports the 47 children who rely on us for breakfast and lunch each day.
+
+Your $250 funds two full weeks of meals for one child in our Early Learning program.`,num:"$250",stat:"Your gift — funding two full weeks of meals for a child in our Early Learning program."},yearend:{subj:"Before December 31st: your last chance to make your gift count for 2026",greet:"Dear Margaret,",body:`The end of 2026 is almost here — and for families at First Place, this time of year is filled with both hope and uncertainty.
+
+Right now, 31 families are waiting for a spot in our Early Learning program. They're hoping we'll have the capacity — and the funding — to welcome them in January.
+
+A gift before December 31st makes an immediate difference and is fully tax-deductible for 2026.`,num:"31",stat:"Families currently on our 2027 waitlist — hoping your year-end gift creates a spot for them."},milestone:{subj:"We did it — and we couldn't have done it without you",greet:"Dear Margaret,",body:`We have news that we couldn't wait to share.
+
+This week, we welcomed the last family into Nhon's Place — completing Phase 2 of our permanent affordable housing expansion. All 12 units are now occupied. Every family has a home.
+
+You showed up — you and every other First Place donor — with your dollars and your belief that this work matters.`,num:"12",stat:"Families now in permanent affordable housing at Nhon's Place — a milestone only possible because of you."}};
+
+function selTmpl(k,el){document.querySelectorAll('.tmpl-card').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');const t=TMPLS[k];document.getElementById('ev-subj').textContent=t.subj;document.getElementById('ev-greet').textContent=t.greet;document.getElementById('ev-body').textContent=t.body;document.getElementById('ev-num').textContent=t.num;document.getElementById('ev-stat').textContent=t.stat;}
+
+renderDB();
+</script>
+</body>
+</html>
